@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>질문</h2>
+
+<div>
+    <p>취미는 정적보다 동적?</p>
+    <input id="e1" type="number" min="1" max="5">
+</div>
+
+<div>
+    <p>대체적으로 조용함?</p>
+    <input id="i2" type="number" min="1" max="5">
+</div>
+
+<div>
+    <p>새 친구 자주 만듦?</p>
+    <input id="e3" type="number" min="1" max="5">
+</div>
+
+<button onclick="submit()">제출</button>
+
+<script>
+    function submit() {
+        const body = {
+            e1: Number(e1.value),
+            e2: Number(i2.value),
+            e3: Number(e3.value),
+            i2: Number(i2.value),
+            i3: 3,
+            n1: 3, n2: 3, n3: 3,
+            f1: 3, f2: 3, f3: 3,
+            j1: 3, j2: 3, p3: 3
+        };
+
+        fetch("/api/mbti", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify(body)
+        })
+        .then(r=>r.json())
+        .then(d=>{
+            location.href = "result.html?mbti=" + d.result;
+        });
+    }
+</script>
+</body>
+</html>

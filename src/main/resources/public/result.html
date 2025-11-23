@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2 id="r"></h2>
+<button onclick="location.href='index.html'">다시 하기</button>
+<button onclick="document.body.innerHTML=''">종료</button>
+
+<script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById("r").innerText = "당신의 MBTI는 " + params.get("mbti");
+</script>
+</body>
+</html>
