@@ -1,10 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8" />
+    <title>MBTI 테스트하기</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffd84a; /* 노란 배경 */
+            font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
+        .start-wrapper {
+            position: relative;
+            max-width: 1200px;
+            width: 100%;
+            aspect-ratio: 16 / 9;      /* 화면 비율 고정 */
+            overflow: hidden;
+        }
+
+        .start-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .start-button {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 32px;
+            border: none;
+            border-radius: 999px;
+            background: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .start-button:active {
+            transform: translateX(-50%) translateY(1px);
+        }
+    </style>
 </head>
 <body>
-
+<div class="start-wrapper">
+    <!-- 여기 이름을 img 폴더 안 이미지랑 똑같이 맞추기 -->
+    <img src="img/mbti-start.png" alt="MBTI 테스트 시작 화면" />
+    <!-- 어제 말했던 대로: 질문 화면으로 넘어가게 -->
+    <button class="start-button" onclick="location.href='questions.html'">
+        검사 시작하기
+    </button>
+</div>
 </body>
 </html>
