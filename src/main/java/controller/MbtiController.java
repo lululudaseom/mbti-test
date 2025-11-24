@@ -1,38 +1,51 @@
 package controller;
 
 import com.google.gson.Gson;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpHandler;
-import model.MbtiRequest;
-import model.MbtiResult;
 import service.MbtiService;
+import spark.Request;
+import spark.Response;
 
-import java.io.OutputStream;
+public class MbtiController {
 
-public class MbtiController implements HttpHandler {
+    private final MbtiService mbtiService;
+    private final Gson gson = new Gson();
 
-    @Override
-    public void handle(HttpExchange ex) {
-        try {
-            if (ex.getRequestMethod().equals("POST")) {
-                var json = new String(ex.getRequestBody().readAllBytes());
-                var req = new Gson().fromJson(json, MbtiRequest.class);
+    public MbtiController() {
+        this.mbtiService = new MbtiService();
+    }
 
-                var result = MbtiService.calculate(req);
-                var resJson = new Gson().toJson(new MbtiResult(result));
+    /**
+     * Spark용 핸들러
+     * POST /api/mbti
+     * body: { "answers": [1,2,3,4,...,12개] }
+     * 응답: { "type": "ISTP" }
+     */
+    public Object handleMbti(Request req, Response res) {
+        res.type("application/json");
 
-                ex.sendResponseHeaders(200, resJson.getBytes().length);
-                try (OutputStream os = ex.getResponseBody()) {
-                    os.write(resJson.getBytes());
-                }
-                return;
-            }
+        // 1. JSON 바디 파싱
+        MbtiRequest body = gson.fromJson(req.body(), MbtiRequest.class);
+        int[] answers = (body != null) ? body.answers : null;
 
-            ex.sendResponseHeaders(405, 0);
-            ex.close();
+        // 2. 서비스 호출해서 MBTI 계산
+        String type = mbtiService.calculateMbti(answers);
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        // 3. 응답 JSON 만들기
+        MbtiResponse response = new MbtiResponse(type);
+        return gson.toJson(response);
+    }
+
+    // JSON 파싱용 DTO
+    private static class MbtiRequest {
+        int[] answers;
+    }
+
+    // 응답용 DTO
+    private static class MbtiResponse {
+        String type;
+
+        MbtiResponse(String type) {
+            this.type = type;
         }
     }
 }

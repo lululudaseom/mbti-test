@@ -1,13 +1,104 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>MBTI 결과</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffd84a;
+            font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
+        .result-wrapper {
+            position: relative;
+            max-width: 1200px;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        #resultImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .again-button {
+            position: absolute;
+            bottom: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 24px;
+            border-radius: 999px;
+            border: none;
+            background: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+        }
+
+        .again-button:active {
+            transform: translateX(-50%) translateY(1px);
+        }
+    </style>
+</head>
 <body>
-<h2 id="r"></h2>
-<button onclick="location.href='index.html'">다시 하기</button>
-<button onclick="document.body.innerHTML=''">종료</button>
+<div class="result-wrapper">
+    <img id="resultImage" src="" alt="MBTI 결과 이미지" />
+    <button class="again-button" onclick="goHome()">다시 검사하기</button>
+</div>
 
 <script>
-    const params = new URLSearchParams(location.search);
-    document.getElementById("r").innerText = "당신의 MBTI는 " + params.get("mbti");
+    function getQueryParam(name) {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(name);
+    }
+
+    function goHome() {
+        window.location.href = "/index.html";
+    }
+
+
+    const resultImages = {
+        "ISTP": "/img/istp.png",
+        "ISTJ": "/img/istj.png",
+        "ISFP": "/img/isfp.png",
+        "ISFJ": "/img/isfj.png",
+        "INTP": "/img/intp.png",
+        "INTJ": "/img/intj.png",
+        "INFP": "/img/infp.png",
+        "INFJ": "/img/infj.png",
+        "ESTP": "/img/estp.png",
+        "ESTJ": "/img/estj.png",
+        "ESFP": "/img/esfp.png",
+        "ESFJ": "/img/esfj.png",
+        "ENTP": "/img/entp.png",
+        "ENTJ": "/img/entj.png",
+        "ENFP": "/img/enfp.png",
+        "ENFJ": "/img/enfj.png"
+    };
+
+    const type = (getQueryParam("type") || "ISTP").toUpperCase();
+    const imgSrc = resultImages[type] || resultImages["ISTP"];
+
+    document.getElementById("resultImage").src = imgSrc;
 </script>
 </body>
 </html>

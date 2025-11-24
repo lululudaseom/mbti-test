@@ -20,7 +20,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #ffd84a; /* 노란 배경 */
+            background: #ffd84a;
             font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         }
 
@@ -28,7 +28,7 @@
             position: relative;
             max-width: 1200px;
             width: 100%;
-            aspect-ratio: 16 / 9;      /* 화면 비율 고정 */
+            aspect-ratio: 16 / 9;
             overflow: hidden;
         }
 
@@ -48,10 +48,10 @@
             border: none;
             border-radius: 999px;
             background: #ffffff;
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
         }
 
         .start-button:active {
@@ -61,12 +61,16 @@
 </head>
 <body>
 <div class="start-wrapper">
-    <!-- 여기 이름을 img 폴더 안 이미지랑 똑같이 맞추기 -->
-    <img src="img/mbti-start.png" alt="MBTI 테스트 시작 화면" />
-    <!-- 어제 말했던 대로: 질문 화면으로 넘어가게 -->
-    <button class="start-button" onclick="location.href='questions.html'">
-        검사 시작하기
-    </button>
+    <!-- 시작 이미지 -->
+    <img src="/img/start.png" alt="MBTI 테스트 시작 화면" />
+    <button class="start-button" onclick="goQuestions()">검사 시작하기</button>
 </div>
+
+<script>
+    function goQuestions() {
+        // 질문 페이지로 이동
+        window.location.href = "/questions.html";
+    }
+</script>
 </body>
 </html>

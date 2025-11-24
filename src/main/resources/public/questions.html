@@ -1,48 +1,164 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>MBTI 질문</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffd84a;
+            font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
+        .question-wrapper {
+            position: relative;
+            max-width: 1200px;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        #questionImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .page-indicator {
+            position: absolute;
+            top: 4%;
+            right: 4%;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .button-row {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+        }
+
+        .answer-button {
+            width: 180px; /* 필요하면 조절 */
+            cursor: pointer;
+        }
+
+        .answer-button:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
 <body>
-<h2>질문</h2>
+<div class="question-wrapper">
+    <img id="questionImage" src="" alt="질문 이미지" />
+    <div class="page-indicator" id="pageIndicator">1 / 12</div>
 
-<div>
-    <p>취미는 정적보다 동적?</p>
-    <input id="e1" type="number" min="1" max="5">
+    <div class="button-row">
+        <!-- 매우 그렇다 = 5 -->
+        <img src="/img/button1.png" class="answer-button" onclick="choose(5)" alt="매우 그렇다" />
+        <!-- 그렇다 = 4 -->
+        <img src="/img/button2.png" class="answer-button" onclick="choose(4)" alt="그렇다" />
+        <!-- 보통이다 = 3 -->
+        <img src="/img/button3.png" class="answer-button" onclick="choose(3)" alt="보통이다" />
+        <!-- 그렇지 않다 = 2 -->
+        <img src="/img/button4.png" class="answer-button" onclick="choose(2)" alt="그렇지 않다" />
+        <!-- 전혀 그렇지 않다 = 1 -->
+        <img src="/img/button5.png" class="answer-button" onclick="choose(1)" alt="전혀 그렇지 않다" />
+    </div>
 </div>
-
-<div>
-    <p>대체적으로 조용함?</p>
-    <input id="i2" type="number" min="1" max="5">
-</div>
-
-<div>
-    <p>새 친구 자주 만듦?</p>
-    <input id="e3" type="number" min="1" max="5">
-</div>
-
-<button onclick="submit()">제출</button>
 
 <script>
-    function submit() {
-        const body = {
-            e1: Number(e1.value),
-            e2: Number(i2.value),
-            e3: Number(e3.value),
-            i2: Number(i2.value),
-            i3: 3,
-            n1: 3, n2: 3, n3: 3,
-            f1: 3, f2: 3, f3: 3,
-            j1: 3, j2: 3, p3: 3
-        };
+    // 질문 이미지 파일 이름 (토끼가 저장한 이름에 맞게 수정해도 됨)
+    const questionImages = [
+        "/img/q1.png",
+        "/img/q2.png",
+        "/img/q3.png",
+        "/img/q4.png",
+        "/img/q5.png",
+        "/img/q6.png",
+        "/img/q7.png",
+        "/img/q8.png",
+        "/img/q9.png",
+        "/img/q10.png",
+        "/img/q11.png",
+        "/img/q12.png"
+    ];
+
+    let currentIndex = 0;
+    const answers = new Array(questionImages.length).fill(null);
+
+    function renderQuestion() {
+        const img = document.getElementById("questionImage");
+        const page = document.getElementById("pageIndicator");
+
+        img.src = questionImages[currentIndex];
+        page.textContent = (currentIndex + 1) + " / " + questionImages.length;
+    }
+
+    function choose(value) {
+        answers[currentIndex] = value;
+
+        if (currentIndex < questionImages.length - 1) {
+            currentIndex++;
+            renderQuestion();
+        } else {
+            submitAnswers();
+        }
+    }
+
+    function submitAnswers() {
+        // 혹시 안 찍은 게 있으면 막기
+        if (answers.some(a => a === null)) {
+            alert("모든 문항에 답해주세요!");
+            return;
+        }
 
         fetch("/api/mbti", {
             method: "POST",
-            headers: { "Content-Type": "application/json"},
-            body: JSON.stringify(body)
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ answers: answers })
         })
-        .then(r=>r.json())
-        .then(d=>{
-            location.href = "result.html?mbti=" + d.result;
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("서버 에러");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const type = (data.type || "ISTP").toUpperCase();
+            // 결과 페이지로 이동, 쿼리 파라미터에 타입 실어서
+            window.location.href = "/result.html?type=" + encodeURIComponent(type);
+        })
+        .catch(err => {
+            console.error(err);
+            alert("MBTI 계산 중 오류가 발생했어 ㅠㅠ");
         });
     }
+
+    document.addEventListener("DOMContentLoaded", renderQuestion);
 </script>
 </body>
 </html>

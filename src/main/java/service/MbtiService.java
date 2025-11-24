@@ -1,28 +1,29 @@
 package service;
 
-import model.MbtiRequest;
-
 public class MbtiService {
 
-    public static String calculate(MbtiRequest r) {
+    /**
+     * answers: 12개 (1~5)
+     * 0~2 : E/I
+     * 3~5 : S/N
+     * 6~8 : T/F
+     * 9~11: J/P
+     */
+    public String calculateMbti(int[] answers) {
+        if (answers == null || answers.length != 12) {
+            return "ISTP"; // 기본값
+        }
 
-        int E = r.e1 + r.e2 + r.e3;
-        int I = (5 - r.e1) + r.i2 + (5 - r.e3);
+        int ei = answers[0] + answers[1] + answers[2];
+        int sn = answers[3] + answers[4] + answers[5];
+        int tf = answers[6] + answers[7] + answers[8];
+        int jp = answers[9] + answers[10] + answers[11];
 
-        int N = r.n1 + r.n2 + r.n3;
-        int S = (5 - r.n1) + (5 - r.n2) + (5 - r.n3);
+        char eOrI  = (ei >= 3 * 3) ? 'E' : 'I';
+        char sOrN  = (sn >= 3 * 3) ? 'S' : 'N';
+        char tOrF  = (tf >= 3 * 3) ? 'T' : 'F';
+        char jOrP  = (jp >= 3 * 3) ? 'J' : 'P';
 
-        int F = r.f1 + r.f2 + r.f3;
-        int T = (5 - r.f1) + (5 - r.f2) + (5 - r.f3);
-
-        int J = r.j1 + r.j2 + (5 - r.p3);
-        int P = (5 - r.j1) + (5 - r.j2) + r.p3;
-
-        String e = E >= I ? "E" : "I";
-        String n = N >= S ? "N" : "S";
-        String f = F >= T ? "F" : "T";
-        String j = J >= P ? "J" : "P";
-
-        return e + n + f + j;
+        return new String(new char[]{eOrI, sOrN, tOrF, jOrP});
     }
 }
